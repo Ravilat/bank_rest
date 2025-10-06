@@ -1,0 +1,8 @@
+encryption:
+  key: "AtQpMfcn9h4zsVHtMjNKKQ7rkQcYfQBPBkRwF1JPBaw="
+  algorithm: "AES/CBC/PKCS5Padding"
+  iv: "0102030405060708"
+
+jwt:
+   secret: "F7s9h2Lq8Kp3Tn6D4Wv9Xr1Ue5Az0CbYLoS2"
+   expiration: 36000000

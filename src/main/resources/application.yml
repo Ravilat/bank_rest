@@ -1,0 +1,49 @@
+#spring:
+#  datasource:
+#    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
+##    url: jdbc:postgresql://localhost:5432/postgres
+#    username: ${DB_USER}
+#    password: ${DB_PASSWORD}
+##    username: jira
+##    password: JiraRush
+spring:
+  datasource:
+    url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DATASOURCE_USERNAME:postgres}
+    password: ${DATASOURCE_PASSWORD:password}
+
+
+
+    driver-class-name: org.postgresql.Driver
+
+
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+    defer-datasource-initialization: false
+
+  liquibase:
+    enabled: true
+    changeLog: "classpath:db/migration/init.yaml"
+
+  config:
+    import: "application-encryption.yml"
+logging:
+  level:
+    org.springframework.security: DEBUG
+    liquibase: DEBUG
+    com:
+      example:
+        bankcards:
+          service:
+            EncryptionService: DEBUG
+
+springdoc.swagger-ui.path: /doc
+
+

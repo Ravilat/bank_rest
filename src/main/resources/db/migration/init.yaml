@@ -1,0 +1,214 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Ravil
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: login
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: full_name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: password
+                  type: VARCHAR(60)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date_registration
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 2
+      author: Ravil
+      changes:
+        - createTable:
+            tableName: cards
+            columns:
+                - column:
+                    name: id
+                    type: BIGINT
+                    autoIncrement: true
+                    constraints:
+                      primaryKey: true
+                      nullable: false
+                - column:
+                    name: card_number
+                    type: VARCHAR(255)
+                    constraints:
+                      nullable: false
+                      unique: true
+                - column:
+                    name: owner_name
+                    type: VARCHAR(30)
+                    constraints:
+                      nullable: false
+                - column:
+                    name: user_id
+                    type: BIGINT
+                    constraints:
+                      nullable: false
+                      foreignKeyName: fk_cards_users
+                      references: users(id)
+                      onDelete: cascade
+                - column:
+                    name: expiry_date
+                    type: DATE
+                    constraints:
+                      nullable: false
+                - column:
+                    name: status
+                    type: VARCHAR(10)
+                    constraints:
+                      nullable: false
+                - column:
+                    name: balance
+                    type: DECIMAL(19,2)
+                    constraints:
+                      nullable: false
+                - column:
+                    name: deleted
+                    type: boolean
+                    defaultValueBoolean: false
+                    constraints:
+                      nullable: false
+                - column:
+                    name: date_creation
+                    type: TIMESTAMP
+                    defaultValueComputed: CURRENT_TIMESTAMP
+                    constraints:
+                      nullable: false
+  - changeSet:
+      id: 3
+      author: Ravil
+      changes:
+        - createTable:
+            tableName: transfers
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: from_card_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_transfers_from_cards
+                    references: cards(id)
+              - column:
+                  name: to_card_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_transfers_to_cards
+                    references: cards(id)
+              - column:
+                  name: amount
+                  type: DECIMAL(19,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: date_transfer
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: 4
+      author: Ravil
+      changes:
+        - createTable:
+            tableName: user_role
+            columns:
+              - column:
+                  name: user_id
+                  type: BIGINT
+              - column:
+                  name: role
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            columnNames: user_id, role
+            constraintName: pk_user_role
+            tableName: user_role
+        - addForeignKeyConstraint:
+            baseTableName: user_role
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_user_role_user
+            onDelete: CASCADE
+  - changeSet:
+      id: 5
+      author: Ravil
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: login
+                  value: admin
+              - column:
+                  name: password
+                  value: $2b$12$N5qk0dZY5XgKd23RoffbsuTT1H0M48luuVDFIF2bRrQ0PkVGpqL62
+              - column:
+                  name: full_name
+                  value: Иванов Иван
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: login
+                  value: user
+              - column:
+                  name: password
+                  value: $2b$12$N5qk0dZY5XgKd23RoffbsuTT1H0M48luuVDFIF2bRrQ0PkVGpqL62
+              - column:
+                  name: full_name
+                  value: Петр Петров
+        - insert:
+            tableName: user_role
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE login='admin')"
+              - column:
+                  name: role
+                  value: ADMIN
+        - insert:
+            tableName: user_role
+            columns:
+              - column:
+                  name: user_id
+                  valueComputed: "(SELECT id FROM users WHERE login='user')"
+              - column:
+                  name: role
+                  value: USER
