@@ -74,7 +74,7 @@ public class CardController {
             @PathVariable Long cardId) {
         User user = AuthUser.authUser();
         cardService.requestBlockCard(cardId, user);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/transfer")

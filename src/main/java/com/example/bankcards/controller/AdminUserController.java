@@ -76,7 +76,7 @@ public class AdminUserController {
             @Parameter(description = "ID пользователя для удаления")
             @PathVariable Long id) {
         userService.markToDelete(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/activate/{id}")
@@ -86,7 +86,7 @@ public class AdminUserController {
             @Parameter(description = "ID пользователя для восстановления")
             @PathVariable Long id) {
         userService.activateUser(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
 }

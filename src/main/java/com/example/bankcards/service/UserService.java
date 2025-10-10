@@ -105,6 +105,8 @@ public class UserService {
     }
 
     public UserResponse updateProfile(User user, UserRequest userRequest) {
+        User userPer = userRepository.findByIdAndDeletedFalse(user.getId())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         String newLogin = userRequest.login();
         String newFullName = userRequest.fullName();
         String newPassword = userRequest.password();
@@ -113,16 +115,16 @@ public class UserService {
             if (userRepository.existsUserByLogin(newLogin)) {
                 throw new IllegalArgumentException("Login exists");
             }
-            user.setLogin(newLogin);
+            userPer.setLogin(newLogin);
         }
         if (newFullName != null && !newFullName.isEmpty()) {
-            user.setFullName(newFullName);
+            userPer.setFullName(newFullName);
         }
         if (newPassword != null) {
             validatePassword(newPassword);
-            user.setPassword(passwordEncoder.encode(newPassword));
+            userPer.setPassword(passwordEncoder.encode(newPassword));
         }
-        return mapToResponse(user);
+        return mapToResponse(userPer);
     }
 
     private UserResponse mapToResponse(User user) {
@@ -130,9 +132,9 @@ public class UserService {
                 user.getId(),
                 user.getLogin(),
                 user.getFullName(),
-                Set.of(user.getRoles().stream()
+                user.getRoles().stream()
                         .map(Enum::name)
-                        .collect(Collectors.toSet()).toString()),
+                        .collect(Collectors.toSet()),
                 user.getRegistrationDate());
     }
 }

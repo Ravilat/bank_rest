@@ -27,6 +27,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsUserByLogin(String login);
 
+    @EntityGraph(attributePaths = "roles")
     Optional<User> findByLogin(String login);
 
 }

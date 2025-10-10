@@ -13,7 +13,6 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 @Component
 public class JwtUtil {
@@ -79,5 +78,10 @@ public class JwtUtil {
         } catch (JwtException | IllegalArgumentException e) {
             return false;
         }
+    }
+
+    public boolean isTokenAndUserDetailsValid(String token, UserDetails userDetails) {
+        final String username = getUserName(token);
+        return (username.equals(userDetails.getUsername()) && validateToken(token));
     }
 }

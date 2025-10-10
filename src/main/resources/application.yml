@@ -1,22 +1,9 @@
-#spring:
-#  datasource:
-#    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
-##    url: jdbc:postgresql://localhost:5432/postgres
-#    username: ${DB_USER}
-#    password: ${DB_PASSWORD}
-##    username: jira
-##    password: JiraRush
 spring:
   datasource:
     url: ${DATASOURCE_URL:jdbc:postgresql://localhost:5432/postgres}
     username: ${DATASOURCE_USERNAME:postgres}
     password: ${DATASOURCE_PASSWORD:password}
-
-
-
     driver-class-name: org.postgresql.Driver
-
-
   sql:
     init:
       mode: never
@@ -36,14 +23,17 @@ spring:
     import: "application-encryption.yml"
 logging:
   level:
-    org.springframework.security: DEBUG
-    liquibase: DEBUG
+    org.springframework.security: INFO
+    liquibase: INFO
     com:
       example:
         bankcards:
           service:
-            EncryptionService: DEBUG
+            EncryptionService: INFO
 
-springdoc.swagger-ui.path: /doc
-
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /doc
 

@@ -25,7 +25,7 @@ public class EncryptionService {
     }
 
     @PostConstruct
-    private void init() {
+    void init() {
         byte[] decodedKey = Base64.getDecoder().decode(encryptionProperties.getKey());
         this.secretKey = new SecretKeySpec(decodedKey, "AES");
         this.iv = new IvParameterSpec(encryptionProperties.getIv().getBytes(StandardCharsets.UTF_8));

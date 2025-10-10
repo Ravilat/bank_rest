@@ -7,12 +7,13 @@ import com.example.bankcards.security.AuthUser;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.example.bankcards.service.UserService;
 
 import java.util.stream.Collectors;
-
+@Slf4j
 @RestController
 @RequestMapping("/api/user/me")
 @Tag(name = "USERS", description = "API для пользователей с правами USER/ADMIN")
@@ -27,6 +28,7 @@ public class UserController {
     @GetMapping()
     @Operation(summary = "Просмотр своего профиля")
     public ResponseEntity<UserResponse> getProfile() {
+        log.debug("getProfile");
         User user = AuthUser.authUser();
         UserResponse userResponse = new UserResponse(
                 user.getId(),
