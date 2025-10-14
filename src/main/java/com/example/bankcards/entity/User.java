@@ -2,15 +2,17 @@ package com.example.bankcards.entity;
 
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 @NoArgsConstructor
-@Data
+@AllArgsConstructor
+@Getter
 @Entity
 @Table(name = "users")
 public class User {
@@ -19,12 +21,15 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Setter
     @Column(name = "login")
     private String login;
 
+    @Setter
     @Column(name = "full_name")
     private String fullName;
 
+    @Setter
     @Column(name = "password")
     private String password;
 
@@ -33,8 +38,9 @@ public class User {
     @ElementCollection(fetch = FetchType.LAZY)
     @Column(name = "role")
     @Enumerated(EnumType.STRING)
-    private Set<Role> roles;
+    private Set<Role> roles = new HashSet<>();
 
+    @Setter
     @Column(name = "deleted", nullable = false)
     private boolean deleted = false;
 
@@ -43,6 +49,26 @@ public class User {
     private LocalDateTime registrationDate;
 
     public boolean hasRole(Role role) {
-        return roles != null && roles.contains(role);
+        return roles.contains(role);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return Objects.equals(id, user.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
+    }
+
+    public void addRole(Role role) {
+        roles.add(role);
+    }
+
+    public void removeRole(Role role) {
+        roles.remove(role);
     }
 }

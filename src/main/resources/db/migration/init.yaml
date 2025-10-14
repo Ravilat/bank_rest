@@ -2,6 +2,11 @@ databaseChangeLog:
   - changeSet:
       id: 1
       author: Ravil
+      preConditions:
+        onFail: HALT
+        not:
+          - tableExists:
+              tableName: users
       changes:
         - createTable:
             tableName: users
@@ -44,6 +49,11 @@ databaseChangeLog:
   - changeSet:
       id: 2
       author: Ravil
+      preConditions:
+        onFail: HALT
+        not:
+          - tableExists:
+              tableName: cards
       changes:
         - createTable:
             tableName: cards
@@ -104,6 +114,11 @@ databaseChangeLog:
   - changeSet:
       id: 3
       author: Ravil
+      preConditions:
+        onFail: HALT
+        not:
+          - tableExists:
+              tableName: transfers
       changes:
         - createTable:
             tableName: transfers
@@ -143,6 +158,11 @@ databaseChangeLog:
   - changeSet:
       id: 4
       author: Ravil
+      preConditions:
+        onFail: HALT
+        not:
+          - tableExists:
+              tableName: user_role
       changes:
         - createTable:
             tableName: user_role
@@ -169,6 +189,11 @@ databaseChangeLog:
   - changeSet:
       id: 5
       author: Ravil
+      preConditions:
+        onFail: MARK_RAN
+        sqlCheck:
+          expectedResult: "0"
+          sql: "SELECT COUNT(*) FROM users WHERE login IN ('admin', 'user')"
       changes:
         - insert:
             tableName: users

@@ -1,6 +1,7 @@
 package com.example.bankcards.security;
 
 import com.example.bankcards.config.JWTProperties;
+import com.example.bankcards.entity.Role;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import jakarta.annotation.PostConstruct;
@@ -56,7 +57,7 @@ public class JwtUtil {
                 .getSubject();
     }
 
-    public List<String> getRoles(String token) {
+    public List<String> getRolesString(String token) {
         List<?> rawRoles = Jwts.parser()
                 .verifyWith(secretKey)
                 .build()
@@ -65,6 +66,19 @@ public class JwtUtil {
                 .get("roles", List.class);
         return rawRoles.stream()
                 .map(String::valueOf)
+                .toList();
+    }
+
+    public List<GrantedAuthority> getRoles(String token) {
+        List<?> rawRoles = Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("roles", List.class);
+        return rawRoles.stream()
+                .map(String::valueOf)
+                .map(x -> (GrantedAuthority) Enum.valueOf(Role.class, x))
                 .toList();
     }
 

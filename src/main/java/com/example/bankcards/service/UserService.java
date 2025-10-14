@@ -16,7 +16,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Set;
 import java.util.stream.Collectors;
 
 import static com.example.bankcards.service.validator.PasswordValidator.validatePassword;
@@ -66,7 +65,7 @@ public class UserService {
         }
         user.setLogin(login);
         user.setFullName(userRequest.fullName());
-        user.setRoles(Set.of(Role.USER));
+        user.addRole(Role.USER);
         user.setDeleted(false);
         String password = userRequest.password();
         validatePassword(password);
